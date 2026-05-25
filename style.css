@@ -1,0 +1,235 @@
+/* Bajrang: The Awakening - Divine Saffron Theme */
+:root {
+    --bg-dark: #0a0606;
+    --panel-bg: rgba(26, 15, 10, 0.8);
+    --accent-saffron: #ff6f00; /* Rich orange/saffron */
+    --accent-gold: #ffd700;    /* Glowing gold */
+    --accent-crimson: #d50000; /* Deep red */
+    --text-myth: #ffd180;      /* Warm golden cream */
+    --text-dim: #a1887f;       /* Muted copper brown */
+    --border-copper: #5d4037;  /* Temple stone brown */
+    --shadow-color: rgba(0, 0, 0, 0.85);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-myth);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-image: radial-gradient(circle, #3e1b0c 0%, #0d0605 100%);
+}
+
+/* Saffron sunset vignette to represent divine solar vibes */
+.divine-vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    box-shadow: inset 0 0 120px rgba(255, 111, 0, 0.15), inset 0 0 200px rgba(0, 0, 0, 0.9);
+    z-index: 10;
+}
+
+.game-container {
+    position: relative;
+    width: 960px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 5;
+}
+
+/* HUD Panel styling resembling a stone-carved temple layout */
+.hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 12px 20px;
+    background: var(--panel-bg);
+    border: 2px solid var(--border-copper);
+    border-radius: 4px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px var(--shadow-color), inset 0 0 15px rgba(255, 111, 0, 0.05);
+}
+
+.myth-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 2.2rem;
+    letter-spacing: 6px;
+    color: var(--accent-gold);
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.5), 2px 2px 3px #000;
+}
+
+.subtitle {
+    font-family: 'Metamorphous', serif;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    color: var(--accent-saffron);
+    text-transform: uppercase;
+    margin-top: -2px;
+}
+
+.controls-guide {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 500px;
+    gap: 10px;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    justify-content: flex-end;
+}
+
+.controls-guide span {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 4px 8px;
+    border: 1px solid rgba(255, 111, 0, 0.25);
+    border-radius: 3px;
+    font-family: monospace;
+    color: var(--text-myth);
+}
+
+/* Canvas Wrapper with golden halo glow */
+.canvas-wrapper {
+    position: relative;
+    width: 960px;
+    height: 540px;
+    border: 3px solid var(--border-copper);
+    box-shadow: 0 0 35px rgba(255, 111, 0, 0.15), inset 0 0 30px rgba(0, 0, 0, 0.95);
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #0f0a08;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Overlay for Victory / Death states */
+.screen-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(8, 5, 4, 0.88);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    z-index: 15;
+    transition: opacity 0.5s ease;
+}
+
+.screen-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay-title {
+    font-family: 'Cinzel', serif;
+    font-size: 3.8rem;
+    letter-spacing: 10px;
+    color: var(--accent-crimson);
+    text-shadow: 0 0 25px rgba(213, 0, 0, 0.7);
+    animation: divinePulse 3.5s infinite ease-in-out;
+}
+
+/* Premium Divine/Saffron styled Button */
+.divine-btn {
+    font-family: 'Metamorphous', serif;
+    background: linear-gradient(180deg, #4e1a09 0%, #210a04 100%);
+    color: var(--accent-gold);
+    border: 2px solid var(--accent-saffron);
+    padding: 14px 34px;
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
+    text-transform: uppercase;
+}
+
+.divine-btn:hover {
+    background: linear-gradient(180deg, #ff6f00 0%, #8e2400 100%);
+    color: #ffffff;
+    border-color: #ffffff;
+    box-shadow: 0 0 25px rgba(255, 111, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+.divine-btn:active {
+    transform: translateY(1px);
+}
+
+/* Footer HUD */
+.hud-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 15px;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    background: var(--panel-bg);
+    border: 1px solid var(--border-copper);
+    border-radius: 4px;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+}
+
+#playerState {
+    color: var(--accent-gold);
+    font-weight: 600;
+}
+
+/* Pulse animation representing golden sunlight halo */
+@keyframes divinePulse {
+    0%, 100% {
+        opacity: 0.9;
+        text-shadow: 0 0 20px rgba(255, 111, 0, 0.5);
+    }
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 35px rgba(255, 215, 0, 0.85), 0 0 10px rgba(255, 255, 255, 0.4);
+    }
+}
+
+/* LEVEL UP MENU STYLES */
+.upgrade-row {
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    border: 1px solid #555;
+    background: rgba(0,0,0,0.5);
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    transition: 0.2s;
+}
+.upgrade-row.active-upgrade {
+    border-color: var(--accent-gold) !important;
+    background: rgba(255, 215, 0, 0.15) !important;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+.upgrade-row:hover {
+    background: rgba(255, 215, 0, 0.05);
+}

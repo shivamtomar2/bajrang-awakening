@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurukshetra: Warrior's Ascent</title>
+    <!-- Ancient/Epic Typography from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script>
+        // Force latest CSS load
+        document.write('<link rel="stylesheet" href="style.css?v=' + new Date().getTime() + '">');
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Metamorphous&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Divine Parallax Vignette (Sunset Orange/Saffron glow) -->
+        <div class="divine-vignette"></div>
+
+        <!-- HUD Panel styled like an ancient carved temple border -->
+        <header class="hud-header">
+            <div class="hud-title">
+                <h1 class="myth-title">KURUKSHETRA</h1>
+                <p class="subtitle">ASCENT OF THE WARRIOR</p>
+            </div>
+            <div class="controls-guide">
+                <span>[A][D] Walk</span>
+                <span>[W] Jump / Air Dash / Glide</span>
+                <span>[J] Sword Strike</span>
+                <span>[Q] Ground Slam</span>
+                <span>[E] Spin Shield</span>
+                <span>[K] Levitation</span>
+                <span>[U] Divine Arrow</span>
+                <span>[L] Dash</span>
+                <span>[G] Giant Mode</span>
+                <span>[V] Summon Soldier</span>
+                <span>[Shift] Astral Fury</span>
+            </div>
+        </header>
+
+        <!-- Main Canvas -->
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="960" height="540"></canvas>
+            
+            <!-- Screen Overlays for Death/Victory -->
+            <div id="screenOverlay" class="screen-overlay hidden">
+                <h2 id="overlayTitle" class="overlay-title">PENITENCE REQUIRED</h2>
+                <button id="restartBtn" class="divine-btn">SEEK DIVINE BLESSINGS</button>
+            </div>
+
+            <!-- Main Menu Overlay -->
+            <div id="mainMenu" class="screen-overlay">
+                <h1 class="overlay-title myth-title-main" style="font-size: 5rem; margin-bottom: 0; color: var(--accent-gold);">KURUKSHETRA</h1>
+                <h2 class="subtitle-main" style="font-family: 'Metamorphous'; color: var(--accent-saffron); font-size: 1.2rem; letter-spacing: 8px; margin-bottom: 40px; text-transform: uppercase;">Warrior's Ascent</h2>
+                <button id="startBtn" class="divine-btn" style="font-size: 1.2rem; padding: 18px 45px; margin-top: 20px;">ENTER BATTLE (PRESS ENTER)</button>
+            </div>
+
+            <!-- LEVEL UP / SHRINE MENU -->
+            <div id="levelUpMenu" class="screen-overlay hidden" style="background: rgba(14, 6, 4, 0.95); border: 2px solid var(--accent-saffron);">
+                <h2 class="overlay-title" style="color: var(--accent-gold); font-size: 2.5rem; margin-bottom: 10px;">MEDITATION SHRINE</h2>
+                <div class="karma-display" style="font-family: 'Metamorphous'; color: #00e5ff; font-size: 1.5rem; margin-bottom: 30px; text-shadow: 0 0 10px #00e5ff;">
+                    Available Karma: <span id="karmaPointsUI">0</span> ☸
+                </div>
+                
+                <div class="upgrade-options" style="display: flex; flex-direction: column; gap: 20px; width: 60%; max-width: 500px; margin: 0 auto; text-align: left;">
+                    <div class="upgrade-row active-upgrade" id="upg-vitality">
+                        <span style="color: #ff5252;">❤️ Vitality (Max HP) [Lvl <span id="lvl-vitality">1</span>]</span>
+                        <span class="cost" style="color: #ffd700;">Cost: <span id="cost-vitality">50</span> ☸</span>
+                    </div>
+                    <div class="upgrade-row" id="upg-spirit">
+                        <span style="color: #448aff;">🌀 Spirit (Stamina) [Lvl <span id="lvl-spirit">1</span>]</span>
+                        <span class="cost" style="color: #ffd700;">Cost: <span id="cost-spirit">50</span> ☸</span>
+                    </div>
+                    <div class="upgrade-row" id="upg-strength">
+                        <span style="color: #ff9800;">💪 Strength (Damage) [Lvl <span id="lvl-strength">1</span>]</span>
+                        <span class="cost" style="color: #ffd700;">Cost: <span id="cost-strength">75</span> ☸</span>
+                    </div>
+                </div>
+                
+                <div class="shrine-controls" style="margin-top: 30px; font-family: 'Inter', sans-serif; color: #aaa; display: flex; gap: 30px; justify-content: center; align-items: center; flex-direction: column;">
+                    <div style="display: flex; gap: 30px;">
+                        <span><strong style="color: #fff;">[UP/DOWN]</strong> Select</span>
+                        <span><strong style="color: #fff;">[ENTER]</strong> Upgrade</span>
+                        <span><strong style="color: #fff;">[ESC]</strong> Leave Shrine</span>
+                    </div>
+                    <button id="leaveShrineBtn" class="divine-btn" style="margin-top: 15px; padding: 10px 25px; font-size: 0.9rem; box-shadow: 0 0 10px rgba(255, 111, 0, 0.4);">LEAVE SHRINE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="hud-footer">
+            <div class="stats">
+                <span id="playerState">STATE: CHOSEN ONE</span>
+                <span id="fpsCounter">FPS: --</span>
+            </div>
+            <div class="dev-note">Built with HTML5 Canvas, Saffron Theme & Vanilla JS</div>
+        </footer>
+    </div>
+
+    <script>
+        // Dynamic script loading to prevent browser caching during development
+        const script = document.createElement('script');
+        script.src = 'game.js?v=' + new Date().getTime();
+        document.body.appendChild(script);
+    </script>
+</body>
+</html>

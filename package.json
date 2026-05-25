@@ -1,0 +1,28 @@
+{
+  "name": "bajrang-awakening",
+  "version": "1.0.0",
+  "description": "An epic HTML5 action game.",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win"
+  },
+  "dependencies": {
+    "jsdom": "^27.0.1"
+  },
+  "build": {
+    "appId": "com.ajeettomar.bajrangawakening",
+    "productName": "Bajrang Awakening",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  },
+  "devDependencies": {
+    "electron": "^41.7.0",
+    "electron-builder": "^26.8.1"
+  }
+}
